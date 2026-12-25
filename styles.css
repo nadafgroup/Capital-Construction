@@ -12,6 +12,7 @@
   --orange: #f26419;
   --orange-light: #fb923c;
   --gold: #fbbf24;
+  --amber-grad: linear-gradient(90deg, #fbbf24 0%, #fb923c 55%, #f97316 100%);
 
   --navy: #070d1f;
   --navy-mid: #0d1630;
@@ -144,16 +145,16 @@ section {
 }
 
 .section-header h2 .highlight-cyan {
-  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  background: var(--amber-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .line {
-  width: 64px;
+  width: 68px;
   height: 4px;
-  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  background: linear-gradient(90deg, var(--orange), var(--gold));
   margin: 0 auto 18px;
   border-radius: 99px;
 }
@@ -163,7 +164,7 @@ section {
 }
 
 .line.cyan {
-  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  background: var(--amber-grad);
 }
 
 .section-desc {
@@ -345,32 +346,35 @@ section {
 }
 
 .logo-chip {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  padding: 5px 8px;
-  border-radius: 12px;
+  background: #1a1816;
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  padding: 2px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: var(--transition);
-  box-shadow: 0 4px 12px rgba(7, 13, 31, 0.14);
+  box-shadow: 0 4px 14px rgba(7, 13, 31, 0.25);
+  overflow: hidden;
 }
 
 .navbar.nav-scrolled .logo-chip {
-  background: #f1f5f9;
-  border-color: var(--border);
-  box-shadow: none;
+  background: #1a1816;
+  border-color: rgba(242, 100, 25, 0.55);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
 }
 
-.logo-chip svg {
-  width: 42px;
-  height: 32px;
+.logo-chip img {
+  width: 66px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 7px;
   display: block;
 }
 
-.logo-chip.sm svg {
-  width: 36px;
-  height: 28px;
+.logo-chip.sm img {
+  width: 58px;
+  height: 34px;
 }
 
 .logo-meta {
@@ -652,9 +656,23 @@ section {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(7, 13, 31, 0.95) 0%, rgba(11, 22, 52, 0.85) 50%, rgba(15, 23, 42, 0.38) 100%),
-    radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.30), transparent 46%),
-    radial-gradient(circle at 82% 80%, rgba(242, 100, 25, 0.16), transparent 42%);
+    linear-gradient(90deg, rgba(7, 13, 31, 0.94) 0%, rgba(11, 22, 52, 0.84) 50%, rgba(15, 23, 42, 0.36) 100%),
+    radial-gradient(circle at 18% 20%, rgba(242, 100, 25, 0.24), transparent 46%),
+    radial-gradient(circle at 82% 82%, rgba(37, 99, 235, 0.22), transparent 44%);
+}
+
+/* Subtle architectural blueprint grid texture */
+.hero-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 46px 46px;
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, transparent 72%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, transparent 72%);
 }
 
 .hero-container {
@@ -678,9 +696,9 @@ section {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(56, 189, 248, 0.14);
-  color: #bae6fd;
-  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: rgba(251, 191, 36, 0.14);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.42);
   backdrop-filter: blur(8px);
   padding: 7px 18px;
   border-radius: 50px;
@@ -704,7 +722,7 @@ section {
 
 .hero-content .gradient-text {
   display: block;
-  background: linear-gradient(90deg, #60a5fa 0%, #38bdf8 55%, #a5b4fc 100%);
+  background: linear-gradient(90deg, #fde68a 0%, #fbbf24 38%, #fb923c 80%, #f97316 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -777,14 +795,22 @@ section {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: var(--white);
+  background: #1a1816;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   position: relative;
-  padding: 5px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  border: 2px solid rgba(251, 191, 36, 0.72);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.wa-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
 }
 
 .wa-avatar-online {
@@ -1065,6 +1091,30 @@ section {
   margin-bottom: 14px;
 }
 
+.builder-quote {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, #fff7ed 0%, #fefce8 100%);
+  border-left: 4px solid var(--orange);
+  border-radius: 0 14px 14px 0;
+  padding: 14px 18px;
+  margin: 16px 0 20px;
+  color: #7c2d12;
+  font-weight: 600;
+  font-size: 0.94rem;
+  font-style: italic;
+  line-height: 1.55;
+  box-shadow: 0 4px 14px rgba(242, 100, 25, 0.08);
+}
+
+.builder-quote i {
+  color: var(--orange);
+  font-size: 1.15rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
 .about-highlights {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1149,7 +1199,7 @@ section {
   left: 0;
   right: 0;
   height: 4px;
-  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  background: linear-gradient(90deg, var(--orange), var(--gold));
   opacity: 0;
   z-index: 3;
   transition: var(--transition);
@@ -1189,7 +1239,40 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 42%;
   transition: transform 0.55s ease;
+}
+
+.card-media img.crop-top {
+  object-position: center 18%;
+}
+
+.card-media img.crop-upper {
+  object-position: center 32%;
+}
+
+.card-media img.crop-hide-bottom {
+  object-position: center 36%;
+  transform: scale(1.03);
+}
+
+.media-card:hover .card-media img.crop-hide-bottom {
+  transform: scale(1.09);
+}
+
+.contact-logo-banner {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid rgba(251, 191, 36, 0.45);
+  margin-bottom: 18px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+}
+
+.contact-logo-banner img {
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+  display: block;
 }
 
 .media-tag {
@@ -1741,7 +1824,7 @@ input[type="range"].calc-range::-webkit-slider-thumb {
 }
 
 .cta-content h2 .gradient-text {
-  background: linear-gradient(90deg, #60a5fa, #38bdf8);
+  background: var(--amber-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
