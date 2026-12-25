@@ -353,6 +353,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: var(--transition);
   box-shadow: 0 4px 14px rgba(7, 13, 31, 0.25);
   overflow: hidden;
@@ -367,6 +368,8 @@ section {
 .logo-chip img {
   width: 66px;
   height: 38px;
+  max-width: 66px;
+  max-height: 38px;
   object-fit: cover;
   border-radius: 7px;
   display: block;
@@ -375,6 +378,8 @@ section {
 .logo-chip.sm img {
   width: 58px;
   height: 34px;
+  max-width: 58px;
+  max-height: 34px;
 }
 
 .logo-meta {
@@ -801,13 +806,16 @@ section {
   justify-content: center;
   flex-shrink: 0;
   position: relative;
+  overflow: visible;
   border: 2px solid rgba(251, 191, 36, 0.72);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
 }
 
 .wa-avatar img {
-  width: 100%;
-  height: 100%;
+  width: 40px;
+  height: 40px;
+  max-width: 40px;
+  max-height: 40px;
   border-radius: 50%;
   object-fit: cover;
   display: block;
